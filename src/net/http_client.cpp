@@ -149,7 +149,7 @@ namespace net {
     ::curl_easy_setopt(curl_, CURLOPT_HEADERFUNCTION, WriteHeader);
     ::curl_easy_setopt(curl_, CURLOPT_HEADERDATA, &res.headers);
     ::curl_easy_setopt(curl_, CURLOPT_USERAGENT,
-		       "tvhp/1.0 (Tvheadend client for the PS4; https://github.com/ps4-homebrew-dev/tvhp)");
+		       "tvhp/1.0 (Tvheadend client for the PS4 and PS5; https://github.com/libre-sce-dev/tvhp)");
     ::curl_easy_setopt(curl_, CURLOPT_ACCEPT_ENCODING, ""); // gzip if built in
     ::curl_easy_setopt(curl_, CURLOPT_FOLLOWLOCATION,
 		       req.follow_redirects ? 1L : 0L);

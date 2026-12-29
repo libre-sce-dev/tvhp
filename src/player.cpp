@@ -360,7 +360,7 @@ bool Player::Initialize(std::string& error, const std::string& fonts_dir) {
     {"input-vo-keyboard", "no", false},
     {"osd-level", "0", false},
     {"hwdec", "no", false},
-#if defined(__ORBIS__)
+#if defined(__SCE__)
     // H.264 and HEVC on the console's hardware decoder (FFmpeg's
     // h264_videodec2, hevc_videodec2), writing straight into the renderer's
     // buffers (direct rendering; mpv turns it off by itself on zink).

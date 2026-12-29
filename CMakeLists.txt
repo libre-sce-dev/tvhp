@@ -115,7 +115,7 @@ if(ORBIS)
     # directories: the settings, the logos, Mesa's shader cache. The content
     # ID is the one earlier versions got, so a new package installs over an
     # old one. ca-bundle.crt is for https (SSL_CERT_FILE, src/main.cpp).
-    file(COPY ${CMAKE_SYSROOT}/usr/etc/ca-bundle.crt DESTINATION ${CMAKE_CURRENT_SOURCE_DIR})
+    file(COPY ${CMAKE_SYSROOT}/user/local/etc/ca-bundle.crt DESTINATION ${CMAKE_CURRENT_SOURCE_DIR})
 
     set(TVHP_CONTENT_ID IV0000-BREW04328_00-TVHP000000000000)
     orbis_add_pkg(tvhp
@@ -136,4 +136,27 @@ if(ORBIS)
         DEPENDS tvhp_pkg ${CMAKE_CURRENT_BINARY_DIR}/${TVHP_CONTENT_ID}.pkg
         VERBATIM)
     add_custom_target(tvhp_named_pkg ALL DEPENDS ${TVHP_PKG})
+endif()
+
+if(PROSPERO)
+    pkg_check_modules(EGL REQUIRED egl)
+    pkg_check_modules(GL REQUIRED gl)
+    pkg_check_modules(VULKAN REQUIRED vulkan)
+
+    # param.json has XX.YYY.ZZZ: 1.11 is 01.011.000
+    math(EXPR major "100 + ${PROJECT_VERSION_MAJOR}")
+    math(EXPR minor "1000 + ${PROJECT_VERSION_MINOR}")
+    string(SUBSTRING ${major} 1 2 major)
+    string(SUBSTRING ${minor} 1 3 minor)
+
+    file(COPY ${CMAKE_SYSROOT}/user/local/etc/ca-bundle.crt DESTINATION ${CMAKE_CURRENT_SOURCE_DIR})
+    prospero_add_pkg(tvhp
+        TITLE tvhp
+        TITLE_ID BREW54328
+        CONTENT_ID IV0000-BREW54328_00-TVHP000000000000
+        VERSION ${major}.${minor}.000
+        DOWNLOAD_DATA_SIZE 512 # the PS5 refuses 128
+        ASSETS sce_sys assets fonts ca-bundle.crt
+        MODULES libEGL.so.1 libGL.so.1 libgallium-${EGL_VERSION}.so libvulkan.so.1
+    )
 endif()

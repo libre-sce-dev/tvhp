@@ -12,11 +12,19 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - console: ps4
+            cmake: orbis-cmake
+          - console: ps5
+            cmake: prospero-cmake
     steps:
       - name: Install toolchain
         run: |
-          wget https://github.com/ps4-homebrew-dev/pacbrew/releases/latest/download/ps4-homebrew-dev.tar.gz
-          sudo tar xf ps4-homebrew-dev.tar.gz -C /
+          wget https://github.com/libre-sce-dev/pacbrew/releases/latest/download/${{ matrix.console }}-dev.tar.gz
+          sudo tar xf ${{ matrix.console }}-dev.tar.gz -C /
 
       - name: Checkout Homebrew
         uses: actions/checkout@v4
@@ -26,18 +34,19 @@ jobs:
       - name: Install dependencies
         run: |
           sudo apt-get update
-          sudo apt-get install -y clang-20 lld-20 llvm-20
+          sudo apt-get install -y clang-21 lld-21 llvm-21 pkg-config
 
       - name: Build Homebrew
         run: |
-          /opt/ps4-homebrew-sdk/bin/orbis-cmake -S . -B build
-          make -C build
+          /opt/libre-sce-sdk/bin/${{ matrix.cmake }} -S . -B build
+          make -C build -j"$(nproc)"
+          mv build/IV0000-*.pkg tvhp-$(git describe --tags --always)-${{ matrix.console }}.pkg
 
       - name: Upload Homebrew
         uses: actions/upload-artifact@v4
         with:
-          name: Homebrew
-          path: "build/tvhp-v*.pkg"
+          name: tvhp-${{ matrix.console }}
+          path: "tvhp-*.pkg"
           if-no-files-found: error
 
   release:
@@ -50,8 +59,7 @@ jobs:
       - name: Download artifacts
         uses: actions/download-artifact@v4
         with:
-          name: Homebrew
-          path: .
+          merge-multiple: true
 
       - name: Create GitHub Release (pre-release)
         uses: softprops/action-gh-release@v2

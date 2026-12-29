@@ -14,12 +14,18 @@ Grab the `.pkg` from the [releases page](../../releases) and install it with
 your package installer.
 
 ## Building
-For the PS4 (and PS5) you'll need the
-[ps4-homebrew-dev SDK](https://github.com/ps4-homebrew-dev) 0.8.7 or later.
-Then, just run:
+For the consoles, you'll need the [LibreSCE SDK](https://github.com/libre-sce-dev/sdk)
+with the libraries from [pacbrew](https://github.com/libre-sce-dev/pacbrew/releases).
+Then, for the PS4, just run:
 ```sh
-/opt/ps4-homebrew-sdk/bin/orbis-cmake -S . -B build-ps4
+/opt/libre-sce-sdk/bin/orbis-cmake -S . -B build-ps4
 make -C build-ps4
+```
+
+For the PS5:
+```sh
+/opt/libre-sce-sdk/bin/prospero-cmake -S . -B build-ps5
+make -C build-ps5
 ```
 
 On a GNU/Linux system, you'll need SDL2, SDL2_image, RmlUi 6.2, libmpv and libavformat.

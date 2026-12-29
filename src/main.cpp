@@ -22,7 +22,7 @@ static void PrintUsage(const char* argv0) {
     "Usage: %s [options]\n"
     "  -a, --assets DIR   RML documents, stylesheets and icons (default: ./assets)\n"
     "  -f, --fonts DIR    fonts (default: ./fonts)\n"
-    "  -c, --config FILE  saved servers (default: ./tvhp.cfg; on a PS4 in\n"
+    "  -c, --config FILE  saved servers (default: ./tvhp.cfg; on a console in\n"
     "                     the preference folder, under /download0)\n"
     "  -C, --cache DIR    channel icons (default: $XDG_CACHE_HOME/tvhp)\n"
     "  -h, --help         this text\n",
