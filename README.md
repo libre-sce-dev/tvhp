@@ -15,7 +15,7 @@ your package installer.
 
 ## Building
 For the consoles, you'll need the [LibreSCE SDK](https://github.com/libre-sce-dev/sdk)
-with the libraries from [pacbrew](https://github.com/libre-sce-dev/pacbrew/releases).
+with the libraries from [packages-sdk](https://github.com/LibreSCE/packages-sdk#installing).
 Then, for the PS4, just run:
 ```sh
 /opt/libre-sce-sdk/bin/orbis-cmake -S . -B build-ps4
